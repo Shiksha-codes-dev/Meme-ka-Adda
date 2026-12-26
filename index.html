@@ -1,708 +1,450 @@
-<!DOCTYPE html>
+
+ !DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dimag Ka Dahi V3.1</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d1d">
+<title>Meme Ka Adda 😂</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#100d1d;--panel:#1b1730;--pink:#ff4fa3;--purple:#9b75ff;--yellow:#ffcf5a}
 *{box-sizing:border-box}
-body{
- margin:0;
- padding:15px;
- min-height:100vh;
- font-family:Arial,sans-serif;
- color:white;
- background:linear-gradient(135deg,#28104e,#49247c,#172e60);
-}
-.container{max-width:850px;margin:auto}
-header{text-align:center;padding:20px 5px}
-.logo{font-size:58px}
-h1{font-size:32px;color:#ffe66d;margin:8px}
-.subtitle{color:#ddd}
-button{cursor:pointer;font-weight:bold;border:0}
-.card{
- background:#ffffff17;
- border:1px solid #ffffff35;
- border-radius:20px;
- padding:17px;
- margin:15px 0;
-}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{
- text-align:center;
- background:#ffffff18;
- padding:13px 5px;
- border-radius:14px;
-}
-.stat strong{display:block;font-size:23px;color:#ffe66d}
-.stat small{font-size:11px;color:#ddd}
-.topbar{
- display:flex;align-items:center;
- justify-content:space-between;
- gap:10px;flex-wrap:wrap;
-}
-.smallbtn{
- background:#ffffff20;color:white;
- border:1px solid #ffffff40;
- padding:10px 13px;border-radius:25px;
-}
-.topic-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.topic{
- padding:17px 8px;
- border-radius:17px;
- background:linear-gradient(135deg,#ff9566,#ffd16a);
- color:#281747;
- min-height:120px;
-}
-.topic:active{transform:scale(.97)}
-.topic .emoji{font-size:35px}
-.topic h3{font-size:16px;margin:8px 0 4px}
-.topic p{font-size:12px;margin:0}
-.levels{
- display:flex;justify-content:center;
- gap:7px;flex-wrap:wrap;margin:15px 0;
-}
-.level{padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.easy{background:#38d98b;color:#123}
-.medium{background:#ffda45;color:#222}
-.hard{background:#ff7272;color:#321}
-.progress{
- height:9px;background:#ffffff25;
- border-radius:20px;overflow:hidden;margin:13px 0;
-}
-.progress-fill{
- height:100%;width:0;background:#ffe66d;
- transition:.3s;
-}
-.question{
- font-size:21px;text-align:center;
- line-height:1.5;margin:25px 0;
-}
-.options{display:grid;gap:10px}
-.option{
- padding:14px;border-radius:13px;
- text-align:left;font-size:15px;
- background:white;color:#292044;
-}
-.option:disabled{opacity:1}
-.option.correct{background:#4ade80;color:#123}
-.option.wrong{background:#ff7777;color:#321}
-.feedback{
- background:#ffffff18;
- padding:14px;border-radius:13px;
- margin-top:14px;text-align:center;line-height:1.5;
-}
-.primary{
- background:#ffe66d;color:#281747;
- padding:14px;border-radius:30px;
- font-size:16px;width:100%;margin-top:15px;
-}
-.secondary{
- background:#ffffff20;color:white;
- padding:13px;border-radius:25px;
- width:100%;margin-top:10px;
-}
-.badge{
- display:inline-block;background:#ffe66d;
- color:#281747;padding:8px 12px;
- border-radius:20px;margin:5px;font-size:12px;
-}
-.center{text-align:center}
-.big{font-size:60px}
-.result-score{font-size:48px;color:#ffe66d;font-weight:bold}
-.hidden{display:none!important}
-footer{text-align:center;color:#bbb;font-size:12px;padding:20px}
-@media(max-width:430px){
- h1{font-size:27px}
- .question{font-size:19px}
-
-  <div class="topbar">
-   <span id .card{padding:13px}
- .topic h3{font-size:14px}
-}
+body{margin:0;background:var(--bg);color:white;font-family:Poppins,Arial}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#171329;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #39304e;gap:8px}
+.logo{font-size:21px;font-weight:900}.logo span{color:var(--pink)}
+.btn{background:var(--pink);border:0;color:white;border-radius:10px;padding:10px 14px;font-weight:700}
+.secondary{background:#393052}
+.hero{text-align:center;padding:30px 12px;background:radial-gradient(ellipse at top,#49316d,#100d1d 75%)}
+.hero h1{font-size:clamp(25px,5vw,43px);margin:0}
+.hero h1 span{color:var(--yellow)}
+.hero p{font-size:12px;color:#c2bad7}
+.search{display:flex;max-width:600px;margin:17px auto;gap:8px}
+.search input{flex:1;min-width:0}
+input,textarea,select{background:#211b36;border:1px solid #504064;color:white;border-radius:10px;padding:11px;width:100%;outline:none}
+.toolbar{max-width:1200px;margin:auto;padding:14px;display:flex;gap:8px;overflow-x:auto}
+.chip{white-space:nowrap;border:1px solid #514269;background:#211b36;color:white;border-radius:25px;padding:8px 12px;font-size:11px}
+.chip.active{background:var(--pink)}
+.heading{max-width:1200px;margin:10px auto;padding:0 14px;display:flex;justify-content:space-between}
+.heading small{color:#aaa}
+.grid{max-width:1200px;margin:auto;padding:0 14px 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{min-width:0;overflow:hidden;background:var(--panel);border:1px solid #342b49;border-radius:17px}
+.art{min-height:170px;padding:20px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#45265e,#a43c80);background-size:cover;background-position:center}
+.art:before,.art:after{content:attr(data-bg);position:absolute;font-size:43px;opacity:.17;pointer-events:none}
+.art:before{top:4px;left:7px}.art:after{bottom:4px;right:7px}
+.art-emoji{font-size:34px;z-index:1}
+.art-text{font-weight:800;font-size:15px;line-height:1.5;z-index:1;text-shadow:0 2px 6px #0009}
+.bottom{padding:12px}
+.meta{display:flex;justify-content:space-between;gap:5px}
+.category{font-size:10px;color:#e3c8ff;background:#39284f;padding:5px 8px;border-radius:20px}
+.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.react,.action{background:#29233e;border:1px solid #403653;color:white;border-radius:9px;padding:7px;font-size:11px}
+.react span{display:inline-block;font-size:15px}
+.react.pop span{animation:wiggle .5s}
+@keyframes wiggle{25%{transform:rotate(-22deg) scale(1.4)}75%{transform:rotate(22deg) scale(1.4)}}
+.saved{color:#ff6b9e}
+.comment-toggle{width:100%;margin-top:11px;background:#29233e;color:white;border:1px solid #403653;padding:9px;border-radius:9px;text-align:left;font-size:11px}
+.comments{display:none;border-top:1px solid #403653;margin-top:10px;padding-top:8px}
+.comments.open{display:block}
+.comment-item{display:flex;gap:7px;margin:9px 0}
+.comment-avatar{width:27px;height:27px;object-fit:cover;border-radius:50%;background:#49365c;flex-shrink:0}
+.comment-content{flex:1;background:#29213e;padding:8px;border-radius:9px;font-size:11px;overflow-wrap:anywhere}
+.comment-content strong{color:#ff9bc9;display:block}
+.comment-content p{margin:4px 0}
+.comment-form{display:flex;gap:5px;margin-top:9px}
+.comment-form button{background:var(--pink);border:0;color:white;border-radius:8px;padding:0 12px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:#aaa}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
+.overlay{position:fixed;inset:0;background:#080611ed;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:#211a35;border:1px solid #49375e;border-radius:20px;padding:20px}
+.modal h2{margin-top:0}
+.modal p{color:#c1b7d4;font-size:12px}
+.field{margin:8px 0 14px}
+label{font-size:12px;color:#e4d9f5}
+.close{float:right;background:#393052;color:white;border:0;padding:7px 11px;border-radius:8px}
+.preview{margin:12px 0;border-radius:12px;overflow:hidden}
+.avatar-preview{width:75px;height:75px;object-fit:cover;border-radius:50%;display:block;margin:12px auto;background:#45345c}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){header{padding:10px}.logo{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 9px 30px}.art{min-height:155px;padding:12px 8px}.art-text{font-size:13px}.bottom{padding:8px}.actions{gap:3px}.react,.action{padding:5px;font-size:10px}.hero{padding:25px 10px}.toolbar{padding:10px}}
 </style>
 </head>
-
 <body>
-<div class="container">
 
 <header>
- <div class="logo">🧠</div>
- <h1>DIMAG KA DAHI</h1>
- <div class="subtitle">Dimaag lagao, dahi mat banao! 🤯</div>
+ <div class="logo">😂 Meme <span>Ka Adda</span></div>
+ <div style="display:flex;gap:7px;align-items:center">
+  <button class="btn secondary" onclick="creator()">＋ Create</button>
+  <button class="btn secondary" onclick="profile()">👤 <span id="headerName">Profile</span></button>
+ </div>
 </header>
 
-<!-- HOME SCREEN -->
-<section id="home">
-
- <div class="card stats">
-  <div class="stat">
-   <strong id="bestScore">0</strong>
-   <small>BEST SCORE</small>
-  </div>
-  <div class="stat">
-   <strong id="played">0</strong>
-   <small>GAMES PLAYED</small>
-  </div>
-  <div class="stat">
-   <strong id="cleared">0</strong>
-   <small>TOPICS CLEARED</small>
-  </div>
- </div>
-
- <div class="topbar">
-  <h2>🎮 Choose Your Challenge</h2>
-  <button class="smallbtn" id="soundBtn" onclick="toggleSound()">🔊 Sound ON</button>
- </div>
-
- <div class="levels">
-  <span class="level easy">🟢 EASY · Q1–5</span>
-  <span class="level medium">🟡 MODERATE · Q6–10</span>
-  <span class="level hard">🔴 HARD · Q11–15</span>
- </div>
-
- <!-- TOPIC CARDS: DIRECTLY IN HTML -->
- <div class="topic-grid">
-
-  <button class="topic" onclick="startTopic(0)">
-   <div class="emoji">🧩</div>
-   <h3>Logic & Riddles</h3>
-   <p>15 Questions · 3 Levels</p>
-  </button>
-
-  <button class="topic" onclick="startTopic(1)">
-   <div class="emoji">➗</div>
-   <h3>Maths Magic</h3>
-   <p>15 Questions · 3 Levels</p>
-  </button>
-
-  <button class="topic" onclick="startTopic(2)">
-   <div class="emoji">🔬</div>
-   <h3>Science Zone</h3>
-   <p>15 Questions · 3 Levels</p>
-  </button>
-
-  <button class="topic" onclick="startTopic(3)">
-   <div class="emoji">🌍</div>
-   <h3>General Knowledge</h3>
-   <p>15 Questions · 3 Levels</p>
-  </button>
-
-  <button class="topic" onclick="startTopic(4)">
-   <div class="emoji">💻</div>
-   <h3>Tech & Computer</h3>
-   <p>15 Questions · 3 Levels</p>
-  </button>
-
- </div>
-
- <div class="card center">
-  <h3>🏆 Your Achievements</h3>
-  <div id="homeBadges">Abhi koi badge nahi. Khelna shuru karo!</div>
+<section class="hero">
+ <h1>Welcome to <span>Meme Ka Adda</span> 😂</h1>
+ <p>Yahan problems solve nahi hoti… memes milte hain!</p>
+ <div class="search">
+  <input id="search" placeholder="Meme dhundo... 👀">
+  <button class="btn" onclick="surprise()">Surprise 🎲</button>
  </div>
 </section>
 
-<!-- GAME SCREEN -->
-<section id="game" class="hidden">
- <div class="card">
-
-  <div class="topbar">
-   <button class="smallbtn" onclick="goHome()">← Home</button>
-   <span id="topicName"></span>
-   <span id="timer">⏱ 20s</span>
-  </div>
-
-  <div class="progress">
-   <div class="progress-fill" id="progressFill"></div>
-  </div>
-="questionCount">Question 1/15</span>
-   <span id="levelText" class="level easy">EASY</span>
-  </div>
-
-  <div class="stats" style="margin-top:14px">
-   <div class="stat"><strong id="score">0</strong><small>POINTS</small></div>
-   <div class="stat"><strong id="correctCount">0</strong><small>CORRECT</small></div>
-   <div class="stat"><strong id="streak">0</strong><small>STREAK 🔥</small></div>
-  </div>
-
-  <div class="question" id="questionText"></div>
-  <div class="options" id="options"></div>
-  <div id="feedback" class="feedback hidden"></div>
-  <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">NEXT ➜</button>
-
- </div>
-</section>
-
-<!-- RESULT SCREEN -->
-<section id="result" class="hidden">
- <div class="card center">
-  <div class="big" id="resultEmoji">🏆</div>
-  <h2 id="resultTitle">Challenge Complete!</h2>
-  <div class="result-score" id="finalScore">0</div>
-  <p>Total Points</p>
-
-  <div class="stats">
-   <div class="stat"><strong id="finalCorrect">0</strong><small>CORRECT</small></div>
-   <div class="stat"><strong id="finalWrong">0</strong><small>WRONG</small></div>
-   <div class="stat"><strong id="accuracy">0%</strong><small>ACCURACY</small></div>
-  </div>
-
-  <h3>🏅 Achievements Unlocked</h3>
-  <div id="newBadge"></div>
-
-  <button class="primary" onclick="playAgain()">🔁 PLAY AGAIN</button>
-  <button class="secondary" onclick="shareResult()">📤 SHARE RESULT</button>
-  <button class="secondary" onclick="goHome()">🏠 BACK TO HOME</button>
- </div>
-</section>
-
-<footer>Made for curious minds ❤️ | DIMAG KA DAHI V3.1</footer>
+<nav class="toolbar" id="categories"></nav>
+<div class="heading">
+ <h3 id="heading">🔥 Fresh Memes</h3>
+ <small id="count"></small>
 </div>
+<main class="grid" id="feed"></main>
+<footer>Made with 😂 and thoda sa dimaag ka dahi.</footer>
+<div id="modalRoot"></div>
 
 <script>
+const categories=["All","Student Life","Indian Parents","Friends","Overthinking","Daily Life","Relationship & Crush","Single Life","Desi & Haryanvi","Office & Work","Random Pagalpanti"];
 
-// QUESTION FORMAT:
-// [Question, [A,B,C,D], Correct Option Number, Explanation]
-
-const topics=[
-
-{
-name:"Logic & Riddles",emoji:"🧩",
-questions:[
-["2 cats 2 chuhe 2 minute mein pakadti hain. 4 cats 4 chuhe kitne minute mein pakadengi?",["1 minute","2 minute","4 minute","8 minute"],1,"Har cat ek chuha 2 minute mein pakadti hai."],
-["Series: 2, 4, 8, 16, ?",["18","24","32","30"],2,"Har number double ho raha hai."],
-["Ek aadmi ke 4 bete hain aur har bete ki ek behen hai. Total bachche?",["4","5","8","9"],1,"Sab beton ki ek hi behen hai."],
-["Kaunsi cheez jitni zyada sukhti hai utni geeli hoti hai?",["Kapda","Towel","Ret","Sabun"],1,"Towel khud geela hokar doosron ko sukhata hai."],
-["Race mein tumne second position wale ko overtake kiya. Ab tumhari position?",["First","Second","Third","Fourth"],1,"Second ko overtake kiya toh tum second ho."],
-["Series: 3, 6, 11, 18, 27, ?",["36","38","40","42"],1,"Difference 3,5,7,9, phir 11."],
-["Kal se ek din pehle Sunday tha. Aaj ke do din baad kaunsa din?",["Tuesday","Wednesday","Thursday","Friday"],1,"Aaj Monday hai, do din baad Wednesday."],
-["Clock 3 baar bajne mein 4 second leti hai. 6 baar bajne mein kitne second?",["8","10","12","14"],1,"3 strikes mein 2 intervals; 6 mein 5 intervals."],
-["A, B se lamba hai. C, A se lamba hai. Sabse chhota kaun?",["A","B","C","Pata nahi"],1,"C > A > B."],
-["Series: 1, 4, 9, 16, 25, ?",["30","36","49","35"],1,"Ye square numbers hain."],
-["Ek room mein 3 switches aur doosre mein 3 bulbs hain. Bulb room mein ek baar ja sakte ho. Switch kaise identify karoge?",["Sirf dekhkar","Heat aur light se","Guess se","Possible nahi"],1,"Ek bulb ko kuch der on karke off karo, doosra on rakho. Light aur heat se pehchano."],
-["Series: 2, 3, 5, 9, 17, ?",["25","31","33","35"],2,"Difference 1,2,4,8, phir 16."],
-["2 parents ki 3 daughters hain. Har daughter ka ek brother hai. Total family members?",["5","6","7","8"],1,"Ek common brother hai: total 6."],
-["5 machines 5 items 5 minutes mein banati hain. 100 machines 100 items kitne minute mein?",["5","20","100","500"],0,"Har machine 5 minute mein ek item banati hai."],
-["Ek number ko 2 se multiply karke 10 add kiya toh 30 aaya. Number?",["5","10","15","20"],1,"(30-10)÷2 = 10."]
-]
-},
-
-{
-name:"Maths Magic",emoji:"➗",
-questions:[
-["12 × 5 = ?",["50","55","60","65"],2,"12 × 5 = 60."],
-["100 ka 25% kitna hai?",["10","20","25","50"],2,"100 ka 25% = 25."],
-["144 ka square root?",["10","11","12","14"],2,"12 × 12 = 144."],
-["Ek dozen mein kitni cheezein?",["10","12","15","20"],1,"Ek dozen = 12."],
-["7² + 1 = ?",["48","49","50","51"],2,"49 + 1 = 50."],
-["200 ka 15%?",["20","25","30","35"],2,"200 × 15/100 = 30."],
-["x + 8 = 20, x kya hai?",["10","12","14","16"],1,"20 - 8 = 12."],
-["Triangle ke angles ka total?",["90°","180°","270°","360°"],1,"Triangle ke angles ka sum 180°."],
-["3/4 percentage mein?",["25%","50%","75%","80%"],2,"3 ÷ 4 × 100 = 75%."],
-["20 ka 20% + 50 ka 10%?",["7","9","10","15"],1,"4 + 5 = 9."],
-["2x + 5 = 17, x?",["5","6","7","8"],1,"2x = 12, x = 6."],
-["Circle ka radius 7 cm hai. Diameter?",["7 cm","14 cm","21 cm","28 cm"],1,"Diameter = 2 × radius."],
-["₹800 par 10% discount ke baad price?",["₹700","₹710","₹720","₹750"],2,"Discount ₹80, final ₹720."],
-["A:B = 2:3 aur total 25 hai. B kitna?",["10","12","15","18"],2,"5 parts = 25, B = 15."],
-["Train 60 km/h se 2.5 hours chale. Distance?",["120 km","130 km","150 km","180 km"],2,"Distance = speed × time."]
-]
-},
-
-{
-name:"Science Zone",emoji:"🔬",
-questions:[
-["Plants food kis process se banate hain?",["Respiration","Photosynthesis","Digestion","Evaporation"],1,"Plants photosynthesis karte hain."],
-["Human body ka largest organ?",["Heart","Liver","Skin","Brain"],2,"Skin sabse bada organ hai."],
-["Water ka chemical formula?",["CO2","H2O","O2","NaCl"],1,"Water mein 2 hydrogen aur 1 oxygen atom."],
-["Earth ko light aur heat kahan se milti hai?",["Moon","Mars","Sun","Stars"],2,"Sun main natural energy source hai."],
-["Normal pressure par water ka boiling point?",["50°C","80°C","100°C","120°C"],2,"Normal pressure par 100°C."],
-["Human heart mein kitne chambers?",["2","3","4","5"],2,"Heart mein 4 chambers hote hain."],
-["Sound kis medium mein travel nahi karti?",["Air","Water","Vacuum","Steel"],2,"Sound ko medium ki zaroorat hoti hai."],
-["Plants ka green pigment?",["Haemoglobin","Chlorophyll","Melanin","Keratin"],1,"Chlorophyll light absorb karta hai."],
-["Electric current ki SI unit?",["Volt","Watt","Ampere","Ohm"],2,"Current ki unit Ampere hai."],
-["Blood filter karne wale organs?",["Lungs","Kidneys","Stomach","Eyes"],1,"Kidneys blood filter karti hain."],
-["Light ki speed vacuum mein approximately?",["3×10⁶ m/s","3×10⁸ m/s","3×10⁵ m/s","3×10¹⁰ m/s"],1,"Light ki speed lagbhag 3 lakh km/s."],
-["DNA ka full form?",["Deoxyribonucleic Acid","Dynamic Nuclear Atom","Double Nitrogen Acid","None"],0,"DNA genetic information carry karta hai."],
-["Atomic number 1 kis element ka?",["Helium","Hydrogen","Oxygen","Carbon"],1,"Hydrogen ka atomic number 1."],
-["Force ki SI unit?",["Joule","Newton","Pascal","Watt"],1,"Force ki unit Newton hai."],
-["Photosynthesis mein plants kaunsi gas absorb karte hain?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants carbon dioxide absorb karte hain."]
-]
-},
-
-{
-name:"General Knowledge",emoji:"🌍",
-questions:[
-["India ki capital?",["Mumbai","New Delhi","Kolkata","Jaipur"],1,"India ki capital New Delhi hai."],
-["India ka national animal?",["Lion","Elephant","Tiger","Leopard"],2,"Tiger national animal hai."],
-["Taj Mahal kis city mein hai?",["Delhi","Agra","Jaipur","Lucknow"],1,"Taj Mahal Agra mein hai."],
-["Indian Constitution kab lagu hua?",["15 August 1947","26 January 1950","2 October 1950","26 November 1949"],1,"26 January 1950 ko lagu hua."],
-["Duniya ka sabse bada ocean?",["Atlantic","Indian","Arctic","Pacific"],3,"Pacific Ocean sabse bada hai."],
-["Japan ki currency?",["Dollar","Yen","Euro","Won"],1,"Japan ki currency Yen hai."],
-["India ka national flower?",["Rose","Lotus","Sunflower","Lily"],1,"Lotus national flower hai."],
-["ISRO headquarters kahan hai?",["Mumbai","Chennai","Bengaluru","Hyderabad"],2,"Bengaluru mein hai."],
-["United Nations ki sthapna kis year hui?",["1942","1945","1950","1960"],1,"UN ki sthapna 1945 mein hui."],
-["Duniya ka sabse bada continent?",["Africa","Europe","Asia","Australia"],2,"Asia sabse bada continent hai."],
-["India ka first satellite?",["Rohini","Aryabhata","INSAT-1A","Chandrayaan"],1,"Aryabhata first Indian satellite tha."],
-["Olympic symbol mein kitni rings?",["3","4","5","6"],2,"Olympic symbol mein 5 rings hain."],
-["Sardar Sarovar Dam kis river par?",["Ganga","Yamuna","Narmada","Godavari"],2,"Narmada river par."],
-["India ki first woman Prime Minister?",["Pratibha Patil","Indira Gandhi","Sarojini Naidu","Sushma Swaraj"],1,"Indira Gandhi first woman PM thi."],
-["World Environment Day?",["5 June","22 April","1 May","10 December"],0,"5 June ko hota hai."]
-]
-},
-
-{
-name:"Tech & Computer",emoji:"💻",
-questions:[
-["CPU ka full form?",["Central Processing Unit","Computer Personal Unit","Central Power Utility","Control Program Unit"],0,"CPU main processing unit hai."],
-["HTML ka use?",["Webpage structure","Photo editing","Gaming only","Antivirus"],0,"HTML webpage ka structure banata hai."],
-["Computer ka brain kise kehte hain?",["Mouse","Monitor","CPU","Keyboard"],2,"CPU instructions process karta hai."],
-["WWW ka full form?",["World Wide Web","Web World Window","Wide Web World","World Web Work"],0,"WWW = World Wide Web."],
-["Keyboard kis type ka device hai?",["Output","Input","Storage","Network"],1,"Keyboard input device hai."],
-["HTML mein sabse badi heading tag?",["h6","head","h1","title"],2,"h1 highest-level heading hai."],
-["CSS ka main purpose?",["Styling","Calculations","Data storage","Searching"],0,"CSS webpage ko style karta hai."],
-["JavaScript ka use?",["Interactivity","Only images","Only printing","Only typing"],0,"JavaScript webpage interactive banata hai."],
-["Binary system mein kaunse digits?",["0 and 1","1 and 2","0 to 9","A and B"],0,"Binary base 2 hota hai."],
-["URL ka full form?",["Uniform Resource Locator","Universal Record Link","United Resource Line","Uniform Read Location"],0,"URL web address hota hai."],
-["RAM kis type ki memory?",["Permanent","Volatile","Optical","External only"],1,"RAM ka data power off par erase ho jata hai."],
-["HTML file ka extension?",[".jpg",".mp3",".html",".exe"],2,"HTML file .html hoti hai."],
-["Phishing ka purpose?",["Computer fast karna","Sensitive information churaana","Screen clean karna","Internet speed badhana"],1,"Phishing online scam hai."],
-["Database ka use?",["Data organize karna","Monitor chalana","Sound banana","Battery charge karna"],0,"Database data store aur organize karta hai."],
-["HTTP ka secure version?",["FTP","HTTPS","HTML","SMTP"],1,"HTTPS encrypted connection deta hai."]
-]
-}
-
+const raw=[
+["Student Life",[
+"Exam kal hai aur confidence aisa jaise paper maine set kiya ho.",
+"Teacher: Any doubts? Me: Haan, life mein.",
+"Padhne baitha tha. 2 ghante baad table saaf kar raha tha.",
+"Syllabus dekh ke laga… degree nahi, badla lena hai.",
+"Me: Aaj 10 ghante padhunga. Also me: 10 ghante ka timetable banata hua.",
+"Exam hall mein question padha… question ne mujhe padha.",
+"Result se pehle: Bhagwan sab theek kar dena. Result ke baad: Aapne suna nahi?",
+"Notes banane ka motivation: stationery khareedna.",
+"Online class mein camera off, confidence on, attendance questionable.",
+"Ek chapter complete kiya. Ab khud ko topper samajhne ka time."
+]],
+["Indian Parents",[
+"Mummy: Phone rakh do. Me: Bas 2 minute. Mummy: Ye 2 minute 2019 se chal rahe hain.",
+"Papa ka favourite search engine: Mujhe sab pata hai.",
+"Ghar mein remote kho jaye toh investigation CBI level ki hoti hai.",
+"Mummy ko kuch chahiye? Naam nahi batayengi, bas 'wo wala' bolengi.",
+"Me: Bhookh nahi hai. Mummy: Roti bana di hai. Me: Plate kidhar hai?",
+"Papa: Bijli ka bill dekha hai? Ab fan bhi permission se chalega.",
+"Ghar mein guest aane wale ho toh achanak sabko safai yaad aa jaati hai.",
+"Mummy ka 'theek hai' kabhi theek nahi hota.",
+"Phone pe haste pakde gaye. Mummy: Kiske saath baat kar rahi hai?",
+"Papa ne Wi-Fi band kiya. Ghar mein emergency meeting shuru."
+]],
+["Friends",[
+"Dost: 5 minute mein pahunch raha. Location: abhi ghar pe.",
+"Group plan banane mein 3 din. Milne mein 3 mahine.",
+"Ek dost ki beizzati karo, poora group active ho jaata hai.",
+"Dost ka secret safe hai… bas doosre dost ko nahi pata chalna chahiye.",
+"Me: Aaj jaldi so jaunga. Dost: Online aa. Me: Haan aa gaya.",
+"Dost paise udhaar lete waqt: Tu toh bhai hai. Wapas karte waqt: Kaun?",
+"Group mein sab busy. Meme bhejo toh 0.3 second mein seen.",
+"Dost ki photo achhi aaye toh uska phone bhi uska nahi rehta.",
+"Humari dosti ka foundation: ek doosre ki beizzati.",
+"Dost: Kuch serious baat karni hai. Also dost: Sun ek meme dekh."
+]],
+["Overthinking",[
+"Usne 'hmm' likha. Maine 14 possible meanings nikaal liye.",
+"Raat ko dimaag: Chalo 2017 ki embarrassing memory yaad karte hain.",
+"Message bhejne ke baad: Delete karun? Edit karun? Phone fek doon?",
+"Main problem solve karne baithi thi, ab 6 naye problems hain.",
+"Kisi ne normal tone mein baat ki. Dimaag ne season 2 bana diya.",
+"Sone se pehle dimaag ko bas ek hi kaam milta hai: unnecessary meeting.",
+"Me: Mujhe farak nahi padta. Brain: Evidence present karun?",
+"Ek chhoti si baat aur dimaag ne poori web series likh di.",
+"Reply late aaya. Ab main bhi emotionally unavailable hoon.",
+"Dimaag ka storage full, par faltu memories delete nahi hoti."
+]],
+["Daily Life",[
+"Alarm: Uth jao. Me: Tum apna kaam karo, main apna karta hoon.",
+"Kitchen mein paani peene gaya tha. Wapas snack leke aaya.",
+"Phone 2% pe ho toh insaan apni zindagi seriously lene lagta hai.",
+"Ghar se bahar nikalte hi yaad aata hai: kuch bhool gaya.",
+"Kapde fold karne ka plan tha. Ab kapdon ka mountain ban gaya.",
+"Mera budget aur meri shopping cart: ek doosre ke dushman.",
+"Bas ek video dekhunga. 47 videos later: Good morning.",
+"Jab koi bole 'ek chhota sa kaam hai'… samajh jao din gaya.",
+"Room saaf karne nikla tha, purani cheezein dekh ke nostalgia aa gaya.",
+"Monday ko motivation chahiye, Friday ko bas freedom."
+]],
+["Relationship & Crush",[
+"Crush online aaya. Main bhi achanak online ho gayi.",
+"Uska naam notification mein aaya aur heartbeat ne dance kar diya.",
+"Me: Main hint nahi deti. Also me: Story pe 17 hints.",
+"Usne story like ki. Maine future ke baby names soch liye.",
+"Typing… dekh ke hi imagination ka budget badh jaata hai.",
+"Crush ne 'haha' likha. Main: Humari chemistry toh strong hai.",
+"Online status dekhna bhi ab ek unpaid internship hai.",
+"Dil: Message kar. Self-respect: Pehle chai pee.",
+"Usne naam se bulaya. Bas ab din successful.",
+"Mere hints itne subtle hain ki mujhe khud nahi samajh aate."
+]],
+["Single Life",[
+"Relationship status: Phone ki battery ke saath committed.",
+"Valentine's Day pe bhi main aur meri shopping cart.",
+"Couples ko dekh ke: Cute. Phir apna bank balance: Independent.",
+"Mera soulmate shayad abhi terms and conditions padh raha hai.",
+"Date pe jaane ka plan: Pehle outfit, phir overthinking, phir cancel.",
+"Main single nahi, main limited edition hoon. Stock bhi nahi aaya.",
+"Love life ka update: Software not found.",
+"Kisi ne poocha boyfriend hai? Maine kaha: Wi-Fi hai.",
+"Couple goals dekh kar main apne sleep schedule ko hug karti hoon.",
+"Mera crush: fictional characters. Expectations: unreasonable."
+]],
+["Desi & Haryanvi",[
+"Gaam mein news internet se pehle pahunch jaati hai.",
+"Mummy: Mehmaan aa rahe hain. Main: Main toh ghar pe nahi hoon.",
+"Desi ghar mein privacy ka matlab: darwaza band karke bhi sawaal sunna.",
+"Chai ke bina discussion start karna desh ke khilaaf hai.",
+"Gaam ke uncle ko sab pata hai, bas apna kaam chhod ke.",
+"Shaadi mein khana khane aaye the, rishtedaaron ke sawaal free mile.",
+"Desi jugaad: problem ko solve nahi, thoda adjust karwa do.",
+"Mummy ki nazar: CCTV se bhi 4K quality.",
+"Ghar mein ek dabba hota hai jisme sewing kit hoti hai, biscuit nahi.",
+"Bua ji ka pehla sawaal: Padhai kaisi chal rahi? Bas phir mood off."
+]],
+["Office & Work",[
+"Boss: We are a family. Me: Salary bhi family jaisi de do.",
+"Monday morning meeting: Sabki body present, soul absent.",
+"Excel khola aur confidence ne resignation de diya.",
+"Lunch break khatam hone se pehle hi zindagi ka purpose khatam.",
+"Boss ne bola 'quick call'. Calendar ne 2 ghante kho diye.",
+"Work from home: Camera off, blanket on, professionalism loading.",
+"Salary aayi. Bills ne welcome committee bana rakhi thi.",
+"Deadline kal ki hai. Motivation parson aayega.",
+"Meeting mein 'you're on mute' sunna ab daily greeting hai.",
+"Promotion ka wait karte karte main khud senior citizen feel karne lagi."
+]],
+["Random Pagalpanti",[
+"Mera confidence Wi-Fi jaisa hai. Kabhi full, kabhi no internet.",
+"Dimaag: Be productive. Main: Pehle productivity ka aesthetic setup.",
+"Main multitasking karti hoon: ek saath 5 kaam postpone.",
+"Life ne plot twist diya. Maine popcorn nikaal liya.",
+"Meri memory selective hai: insult 4 saal purani yaad, kaam 4 minute purana bhool.",
+"Main mysterious nahi hoon, mujhe khud nahi pata main kya kar rahi hoon.",
+"Aaj ka goal: unnecessary drama avoid karna.",
+"Mera talent: galat waqt pe galat baat yaad aana.",
+"Life ka loading screen kab khatam hoga?",
+"Maine apne future ko call kiya. Usne bhi phone nahi uthaya."
+]]
 ];
 
-// GAME VARIABLES
+let memes=raw.flatMap(([cat,arr])=>arr.map((text,i)=>({id:"m"+cat.replace(/\W/g,"")+i,cat,text,emoji:["😂","😭","💀","🤡","🫠","🤣","😎","🥲","😵","🙃"][i],bg:["😂","😭","🤡","💀"][i%4]})));
 
-let topicIndex=0;
-let questionIndex=0;
-let score=0;
-let right=0;
-let wrong=0;
-let streak=0;
-let seconds=20;
-let timer=null;
-let questions=[];
-let answered=false;
-let soundOn=true;
-let newBadges=[];
+const gradients=[
+"linear-gradient(135deg,#45265e,#a43c80)",
+"linear-gradient(135deg,#163e59,#397b91)",
+"linear-gradient(135deg,#55351c,#a56b37)",
+"linear-gradient(135deg,#35245d,#6850ad)",
+"linear-gradient(135deg,#263e32,#548c61)",
+"linear-gradient(135deg,#5b253a,#b54c68)",
+"linear-gradient(135deg,#34345e,#6265a8)",
+"linear-gradient(135deg,#614b20,#ad8737)",
+"linear-gradient(135deg,#25475b,#397f9a)",
+"linear-gradient(135deg,#492c58,#89509d)"
+];
 
-let bestScore=Number(localStorage.getItem("dadiBest")||0);
-let played=Number(localStorage.getItem("dadiPlayed")||0);
-let cleared=JSON.parse(localStorage.getItem("dadiCleared")||"[]");
-let badges=JSON.parse(localStorage.getItem("dadiBadges")||"[]");
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("Storage full!");return false}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-function $(id){
- return document.getElementById(id);
+let user=get("mka_user",null);
+let favs=get("mka_favs",[]);
+let comments=get("mka_comments",{});
+let custom=get("mka_custom",[]);
+let selected="All";
+let uploadedAvatar="";
+let uploadedBg="";
+
+function allMemes(){return [...custom,...memes]}
+function avatarHTML(u){
+ return u?.photo?`<img class="comment-avatar" src="${u.photo}">`:`<span class="comment-avatar" style="display:grid;place-items:center">${esc(u?.emoji||"😎")}</span>`;
+}
+function updateHeader(){
+ document.getElementById("headerName").textContent=user?.name||"Profile";
+}
+function askName(){
+ let n=prompt("Welcome to Meme Ka Adda 😂 Apna naam batao:");
+ if(n&&n.trim()){user={name:n.trim(),emoji:"😎",photo:""};save("mka_user",user)}
+}
+if(!user)askName();
+updateHeader();
+
+function renderCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>`<button class="chip ${c===selected?"active":""}" onclick="choose('${c}')">${c}</button>`).join("");
+}
+function choose(c){selected=c;renderCategories();render()}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let list=allMemes().filter(m=>(selected==="All"||m.cat===selected)&&(`${m.text} ${m.cat}`).toLowerCase().includes(q));
+ document.getElementById("heading").textContent=selected==="All"?"🔥 Fresh Memes":selected+" 😂";
+ document.getElementById("count").textContent=list.length+" memes";
+ document.getElementById("feed").innerHTML=list.length?list.map((m,i)=>card(m,i)).join(""):`<div class="empty">Koi meme nahi mila 😂</div>`;
+}
+function card(m,i){
+ const id=esc(m.id);
+ const cm=comments[m.id]||[];
+ const bg=m.image?`background-image:url('${m.image}')`:`background:${gradients[i%10]}`;
+ return `<article class="card" id="card-${id}">
+ <div class="art" data-bg="${esc(m.bg||"😂")}" style="${bg}">
+ <div class="art-emoji">${esc(m.emoji||"😂")}</div>
+ <div class="art-text">${esc(m.text)}</div>
+ </div>
+ <div class="bottom">
+ <div class="meta"><span class="category">${esc(m.cat)}</span><small style="color:#aaa">#${i+1}</small></div>
+  <div class="actions">
+ ${[["😂","laugh"],["😭","cry"],["💀","dead"],["🤡","clown"],["❤️","heart"]].map(([e,t])=>`<button class="react" onclick="react(this)"><span>${e}</span></button>`).join("")}
+ <button class="action ${favs.includes(m.id)?"saved":""}" onclick="favorite('${id}')">♥ Save</button>
+ </div>
+ <button class="comment-toggle" onclick="toggleComments('${id}')">💬 Comments (${cm.length})</button>
+ <div class="comments" id="comments-${id}">
+ <div>${cm.map((c,j)=>`<div class="comment-item">${avatarHTML(c.user)}<div class="comment-content"><strong>${esc(c.user?.name||"User")}</strong><p>${esc(c.text)}</p></div>${c.user?.name===user?.name?`<button class="comment-delete" onclick="delComment('${id}',${j})">×</button>`:""}</div>`).join("")}</div>
+ <form class="comment-form" onsubmit="sendComment(event,'${id}')">
+ <input placeholder="Kuch funny bolo 😂" required maxlength="250">
+ <button>Send</button>
+ </form>
+ </div>
+ </div></article>`;
+}
+function react(btn){
+ btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop");
+}
+function favorite(id){
+ favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];
+ save("mka_favs",favs);render();
+}
+function toggleComments(id){document.getElementById("comments-"+id).classList.toggle("open")}
+function sendComment(e,id){
+ e.preventDefault();
+ if(!user){askName();if(!user)return}
+ const text=e.target.querySelector("input").value.trim();
+ if(!text)return;
+ comments[id]=comments[id]||[];
+ comments[id].push({text,user:{name:user.name,emoji:user.emoji,photo:user.photo}});
+ save("mka_comments",comments);
+ render();
+ document.getElementById("comments-"+id)?.classList.add("open");
+}
+function delComment(id,j){
+ comments[id].splice(j,1);save("mka_comments",comments);render();
+}
+function surprise(){
+ const list=allMemes();
+ const m=list[Math.floor(Math.random()*list.length)];
+ selected="All";document.getElementById("search").value="";
+ renderCategories();render();
+ setTimeout(()=>document.getElementById("card-"+m.id)?.scrollIntoView({behavior:"smooth",block:"center"}),100);
+}
+document.getElementById("search").addEventListener("input",render);
+
+function showModal(html){document.getElementById("modalRoot").innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+
+function profile(){
+ showModal(`<button class="close" onclick="closeModal()">✕</button>
+ <h2>👤 My Profile</h2>
+ <img class="avatar-preview" id="avatarPreview" src="${user?.photo||""}" style="${user?.photo?"":"display:none"}">
+ <div id="avatarEmoji" style="font-size:45px;text-align:center">${user?.photo?"":user?.emoji||"😎"}</div>
+ <label>Your name</label><input class="field" id="pname" value="${esc(user?.name||"")}">
+ <label>Choose avatar from gallery</label><input class="field" type="file" accept="image/*" onchange="readAvatar(event)">
+ <div style="display:flex;gap:8px;justify-content:center;font-size:25px;margin:12px">${["😎","😂","🤡","🐱","🥹","👑","💗","🦋"].map(e=>`<button class="action" onclick="chooseAvatar('${e}')">${e}</button>`).join("")}</div>
+ <button class="btn" style="width:100%" onclick="saveProfile()">Save Profile</button>`);
+}
+function chooseAvatar(e){user=user||{};user.emoji=e;user.photo="";document.getElementById("avatarPreview").style.display="none";document.getElementById("avatarEmoji").textContent=e}
+function readAvatar(e){
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{uploadedAvatar=r.result;document.getElementById("avatarPreview").src=r.result;document.getElementById("avatarPreview").style.display="block";document.getElementById("avatarEmoji").textContent=""};r.readAsDataURL(f);
+}
+function saveProfile(){
+ user={name:document.getElementById("pname").value.trim()||"Meme Lover",emoji:user?.emoji||"😎",photo:uploadedAvatar||user?.photo||""};
+ save("mka_user",user);uploadedAvatar="";updateHeader();closeModal();
 }
 
-// UPDATE HOME
+function creator(){
+ showModal(`<button class="close" onclick="closeModal()">✕</button>
+ <h2>✨ Create Your Meme</h2>
+ <label>Meme text</label><textarea id="newText" class="field" rows="3" placeholder="Apna funny meme likho 😂"></textarea>
+ <label>Category</label>
+<select id="newCat" class="field">
+${categories.slice(1).map(c=>`<option>${c}</option>`).join("")}
+</select>
 
-function updateHome(){
- $("bestScore").textContent=bestScore;
- $("played").textContent=played;
- $("cleared").textContent=cleared.length;
+<label>Emoji</label>
+<input id="newEmoji" class="field" value="😂">
 
- $("homeBadges").innerHTML=badges.length
- ?badges.map(b=>'<span class="badge">🏅 '+b+'</span>').join("")
- :"Abhi koi badge nahi. Khelna shuru karo!";
+<label>Background colour</label>
+<input type="color" id="newColor" value="#7141a0" style="height:42px">
+
+<label>Or upload background from gallery</label>
+<input type="file" class="field" accept="image/*" onchange="readBg(event)">
+
+<div class="preview">
+  <div class="art" id="creatorPreview" style="background:#7141a0">
+    <div class="art-emoji" id="previewEmoji">😂</div>
+    <div class="art-text" id="previewText">Your meme preview</div>
+  </div>
+</div>
+
+<button class="btn" style="width:100%" onclick="createMeme()">Publish Meme 🚀</button>`);
+
+document.getElementById("newText").addEventListener("input",preview);
+document.getElementById("newEmoji").addEventListener("input",preview);
+document.getElementById("newColor").addEventListener("input",preview);
 }
 
-// SOUND
+function preview(){
 
-function playSound(type){
- if(!soundOn)return;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  const ctx=new AC();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.type="sine";
-  osc.frequency.value=type==="correct"?650:220;
-  gain.gain.setValueAtTime(.12,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25);
-  osc.start();
-  osc.stop(ctx.currentTime+.25);
-  osc.onended=()=>ctx.close();
- }catch(e){}
+document.getElementById("previewText").textContent=document.getElementById("newText").value||"Your meme preview";
+
+document.getElementById("previewEmoji").textContent=document.getElementById("newEmoji").value||"😂";
+
+if(!uploadedBg)
+document.getElementById("creatorPreview").style.background=document.getElementById("newColor").value;
+
 }
 
-function toggleSound(){
- soundOn=!soundOn;
- $("soundBtn").textContent=soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+function readBg(e){
+
+const f=e.target.files[0];
+if(!f)return;
+
+const r=new FileReader();
+
+r.onload=()=>{
+uploadedBg=r.result;
+document.getElementById("creatorPreview").style.backgroundImage=`url('${uploadedBg}')`;
+document.getElementById("creatorPreview").style.backgroundSize="cover";
+};
+
+r.readAsDataURL(f);
+
+}
+function createMeme(){
+
+const text=document.getElementById("newText").value.trim();
+
+if(!text)return alert("Pehle meme likho 😂");
+
+const m={
+id:"custom"+Date.now(),
+cat:document.getElementById("newCat").value,
+text,
+emoji:document.getElementById("newEmoji").value||"😂",
+bg:"🤣",
+image:uploadedBg
+};
+
+custom.unshift(m);
+
+if(save("mka_custom",custom)){
+uploadedBg="";
+selected="All";
+renderCategories();
+render();
+closeModal();
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// START TOPIC
-
-function startTopic(index){
- topicIndex=index;
- questionIndex=0;
- score=0;
- right=0;
- wrong=0;
- streak=0;
-
- questions=topics[index].questions.map(q=>({data:q}));
-
- // Shuffle questions within each level
- for(let group=0;group<3;group++){
-  let start=group*5;
-  let part=questions.slice(start,start+5);
-  for(let i=part.length-1;i>0;i--){
-   let j=Math.floor(Math.random()*(i+1));
-   [part[i],part[j]]=[part[j],part[i]];
-  }
-  questions.splice(start,5,...part);
- }
-
- $("home").classList.add("hidden");
- $("result").classList.add("hidden");
- $("game").classList.remove("hidden");
- $("topicName").textContent=topics[index].emoji+" "+topics[index].name;
-
- showQuestion();
 }
 
-// SHOW QUESTION
-
-function showQuestion(){
- clearInterval(timer);
- answered=false;
- seconds=20;
-
- let q=questions[questionIndex].data;
-
- $("questionCount").textContent="Question "+(questionIndex+1)+"/15";
- $("progressFill").style.width=((questionIndex+1)/15*100)+"%";
-
- let level="EASY";
- let levelClass="easy";
-
- if(questionIndex>=10){
-  level="HARD";
-  levelClass="hard";
- }else if(questionIndex>=5){
-  level="MODERATE";
-  levelClass="medium";
- }
-
- $("levelText").textContent=level;
- $("levelText").className="level "+levelClass;
- $("questionText").textContent=q[0];
-
- $("options").innerHTML=q[1].map((option,i)=>
-  '<button class="option" onclick="checkAnswer('+i+')">'+
-  ["A","B","C","D"][i]+". "+option+
-  '</button>'
- ).join("");
-
- $("feedback").classList.add("hidden");
- $("nextBtn").classList.add("hidden");
-
- updateStats();
- updateTimer();
-
- timer=setInterval(()=>{
-  seconds--;
-  updateTimer();
-  if(seconds<=0){
-   clearInterval(timer);
-   if(!answered)timeUp();
-  }
- },1000);
-}
-
-function updateTimer(){
- $("timer").textContent="⏱ "+seconds+"s";
-}
-
-function updateStats(){
- $("score").textContent=score;
- $("correctCount").textContent=right;
- $("streak").textContent=streak;
-}
-
-// CHECK ANSWER
-
-function checkAnswer(selected){
- if(answered)return;
- answered=true;
- clearInterval(timer);
-
- let q=questions[questionIndex].data;
- let correctAnswer=q[2];
- let buttons=$("options").querySelectorAll("button");
-
- buttons.forEach((btn,i)=>{
-  btn.disabled=true;
-  if(i===correctAnswer)btn.classList.add("correct");
-  if(i===selected && i!==correctAnswer)btn.classList.add("wrong");
- });
-
- if(selected===correctAnswer){
-  right++;
-  streak++;
-  let base=questionIndex<5?10:questionIndex<10?20:30;
-  let bonus=seconds*2;
-  let earned=base+bonus;
-  score+=earned;
-  playSound("correct");
-
-  $("feedback").innerHTML=
-   "🎉 Bilkul Sahi!<br>You earned <b>"+earned+" points</b>!<br>⏱ Time bonus: +"+bonus;
- }else{
-  wrong++;
-  streak=0;
-  playSound("wrong");
-  
-  $("feedback").innerHTML=
-   "😅 Oops! Sahi jawab: <b>"+q[1][correctAnswer]+"</b><br>"+q[3];
- }
-
- $("feedback").classList.remove("hidden");
- $("nextBtn").classList.remove("hidden");
- $("nextBtn").textContent=questionIndex===14?"SEE RESULT 🏆":"NEXT QUESTION ➜";
- updateStats();
-}
-
-// TIME UP
-
-function timeUp(){
- if(answered)return;
- answered=true;
- wrong++;
- streak=0;
-
- let q=questions[questionIndex].data;
- let buttons=$("options").querySelectorAll("button");
-
- buttons.forEach((btn,i)=>{
-  btn.disabled=true;
-  if(i===q[2])btn.classList.add("correct");
- });
-
- $("feedback").innerHTML=
-  "⏰ Time Up!<br>Correct Answer: <b>"+q[1][q[2]]+"</b><br>"+q[3];
-
- $("feedback").classList.remove("hidden");
- $("nextBtn").classList.remove("hidden");
- $("nextBtn").textContent=questionIndex===14?"SEE RESULT 🏆":"NEXT QUESTION ➜";
- updateStats();
-}
-
-// NEXT QUESTION
-
-function nextQuestion(){
- if(!answered)return;
- if(questionIndex<14){
-  questionIndex++;
-  showQuestion();
- }else{
-  finishGame();
- }
-}
-
-// FINISH GAME
-
-function finishGame(){
- clearInterval(timer);
-
- $("game").classList.add("hidden");
- $("result").classList.remove("hidden");
-
- let accuracy=Math.round(right/15*100);
-
- $("finalScore").textContent=score;
- $("finalCorrect").textContent=right;
- $("finalWrong").textContent=wrong;
- $("accuracy").textContent=accuracy+"%";
-
- $("resultEmoji").textContent=accuracy>=80?"🏆":accuracy>=50?"🥳":"🧠";
- $("resultTitle").textContent=
-  accuracy>=80?"Dimaag Ka Champion!":
-  accuracy>=50?"Good Going!":"Practice Makes Perfect!";
-
- played++;
- localStorage.setItem("dadiPlayed",played);
-
- if(score>bestScore){
-  bestScore=score;
-  localStorage.setItem("dadiBest",bestScore);
- }
-
- if(accuracy>=60 && !cleared.includes(topicIndex)){
-  cleared.push(topicIndex);
-  localStorage.setItem("dadiCleared",JSON.stringify(cleared));
- }
-
- newBadges=[];
-
- function unlock(condition,name){
-  if(condition && !badges.includes(name)){
-   badges.push(name);
-   newBadges.push(name);
-  }
- }
-
- unlock(right===15,"Perfect Brain 🧠");
- unlock(accuracy>=80,"Genius Mind 🌟");
- unlock(score>=300,"Point Master 💎");
- unlock(streak>=5,"Streak Master 🔥");
- unlock(played>=5,"Regular Player 🎮");
-
- localStorage.setItem("dadiBadges",JSON.stringify(badges));
-
- $("newBadge").innerHTML=newBadges.length
- ?newBadges.map(b=>'<span class="badge">🏅 '+b+'</span>').join("")
- :"<span class='badge'>Keep Playing! 🎮</span>";
-
- updateHome();
-}
-
-function playAgain(){
- startTopic(topicIndex);
-}
-
-function shareResult(){
- let accuracy=Math.round(right/15*100);
- let message=
- "🤯 DIMAG KA DAHI RESULT 🤯\n\n"+
- "Topic: "+topics[topicIndex].name+"\n"+
- "Score: "+score+" points\n"+
- "Correct: "+right+"/15\n"+
- "Accuracy: "+accuracy+"%\n\n"+
- "Ab tum bhi apna dimaag test karo! 😂";
-
- if(navigator.share){
-  navigator.share({title:"Dimag Ka Dahi",text:message}).catch(()=>{});
- }else if(navigator.clipboard){
-  navigator.clipboard.writeText(message)
-  .then(()=>alert("Result copy ho gaya!"))
-  .catch(()=>alert(message));
- }else{
-  alert(message);
- }
-}
-
-function goHome(){
- clearInterval(timer);
- $("game").classList.add("hidden");
- $("result").classList.add("hidden");
- $("home").classList.remove("hidden");
- updateHome();
-}
-
-updateHome();
-
+renderCategories();
+render();
 </script>
 </body>
 </html>
+
