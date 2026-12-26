@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimag Ka Dahi V3.1</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:15px;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#28104e,#49247c,#172e60);
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:20px 5px}
+.logo{font-size:58px}
+h1{font-size:32px;color:#ffe66d;margin:8px}
+.subtitle{color:#ddd}
+button{cursor:pointer;font-weight:bold;border:0}
+.card{
+ background:#ffffff17;
+ border:1px solid #ffffff35;
+ border-radius:20px;
+ padding:17px;
+ margin:15px 0;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{
+ text-align:center;
+ background:#ffffff18;
+ padding:13px 5px;
+ border-radius:14px;
+}
+.stat strong{display:block;font-size:23px;color:#ffe66d}
+.stat small{font-size:11px;color:#ddd}
+.topbar{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:10px;flex-wrap:wrap;
+}
+.smallbtn{
+ background:#ffffff20;color:white;
+ border:1px solid #ffffff40;
+ padding:10px 13px;border-radius:25px;
+}
+.topic-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.topic{
+ padding:17px 8px;
+ border-radius:17px;
+ background:linear-gradient(135deg,#ff9566,#ffd16a);
+ color:#281747;
+ min-height:120px;
+}
+.topic:active{transform:scale(.97)}
+.topic .emoji{font-size:35px}
+.topic h3{font-size:16px;margin:8px 0 4px}
+.topic p{font-size:12px;margin:0}
+.levels{
+ display:flex;justify-content:center;
+ gap:7px;flex-wrap:wrap;margin:15px 0;
+}
+.level{padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.easy{background:#38d98b;color:#123}
+.medium{background:#ffda45;color:#222}
+.hard{background:#ff7272;color:#321}
+.progress{
+ height:9px;background:#ffffff25;
+ border-radius:20px;overflow:hidden;margin:13px 0;
+}
+.progress-fill{
+ height:100%;width:0;background:#ffe66d;
+ transition:.3s;
+}
+.question{
+ font-size:21px;text-align:center;
+ line-height:1.5;margin:25px 0;
+}
+.options{display:grid;gap:10px}
+.option{
+ padding:14px;border-radius:13px;
+ text-align:left;font-size:15px;
+ background:white;color:#292044;
+}
+.option:disabled{opacity:1}
+.option.correct{background:#4ade80;color:#123}
+.option.wrong{background:#ff7777;color:#321}
+.feedback{
+ background:#ffffff18;
+ padding:14px;border-radius:13px;
+ margin-top:14px;text-align:center;line-height:1.5;
+}
+.primary{
+ background:#ffe66d;color:#281747;
+ padding:14px;border-radius:30px;
+ font-size:16px;width:100%;margin-top:15px;
+}
+.secondary{
+ background:#ffffff20;color:white;
+ padding:13px;border-radius:25px;
+ width:100%;margin-top:10px;
+}
+.badge{
+ display:inline-block;background:#ffe66d;
+ color:#281747;padding:8px 12px;
+ border-radius:20px;margin:5px;font-size:12px;
+}
+.center{text-align:center}
+.big{font-size:60px}
+.result-score{font-size:48px;color:#ffe66d;font-weight:bold}
+.hidden{display:none!important}
+footer{text-align:center;color:#bbb;font-size:12px;padding:20px}
+@media(max-width:430px){
+ h1{font-size:27px}
+ .question{font-size:19px}
+
+  <div class="topbar">
+   <span id .card{padding:13px}
+ .topic h3{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">🧠</div>
+ <h1>DIMAG KA DAHI</h1>
+ <div class="subtitle">Dimaag lagao, dahi mat banao! 🤯</div>
+</header>
+
+<!-- HOME SCREEN -->
+<section id="home">
+
+ <div class="card stats">
+  <div class="stat">
+   <strong id="bestScore">0</strong>
+   <small>BEST SCORE</small>
+  </div>
+  <div class="stat">
+   <strong id="played">0</strong>
+   <small>GAMES PLAYED</small>
+  </div>
+  <div class="stat">
+   <strong id="cleared">0</strong>
+   <small>TOPICS CLEARED</small>
+  </div>
+ </div>
+
+ <div class="topbar">
+  <h2>🎮 Choose Your Challenge</h2>
+  <button class="smallbtn" id="soundBtn" onclick="toggleSound()">🔊 Sound ON</button>
+ </div>
+
+ <div class="levels">
+  <span class="level easy">🟢 EASY · Q1–5</span>
+  <span class="level medium">🟡 MODERATE · Q6–10</span>
+  <span class="level hard">🔴 HARD · Q11–15</span>
+ </div>
+
+ <!-- TOPIC CARDS: DIRECTLY IN HTML -->
+ <div class="topic-grid">
+
+  <button class="topic" onclick="startTopic(0)">
+   <div class="emoji">🧩</div>
+   <h3>Logic & Riddles</h3>
+   <p>15 Questions · 3 Levels</p>
+  </button>
+
+  <button class="topic" onclick="startTopic(1)">
+   <div class="emoji">➗</div>
+   <h3>Maths Magic</h3>
+   <p>15 Questions · 3 Levels</p>
+  </button>
+
+  <button class="topic" onclick="startTopic(2)">
+   <div class="emoji">🔬</div>
+   <h3>Science Zone</h3>
+   <p>15 Questions · 3 Levels</p>
+  </button>
+
+  <button class="topic" onclick="startTopic(3)">
+   <div class="emoji">🌍</div>
+   <h3>General Knowledge</h3>
+   <p>15 Questions · 3 Levels</p>
+  </button>
+
+  <button class="topic" onclick="startTopic(4)">
+   <div class="emoji">💻</div>
+   <h3>Tech & Computer</h3>
+   <p>15 Questions · 3 Levels</p>
+  </button>
+
+ </div>
+
+ <div class="card center">
+  <h3>🏆 Your Achievements</h3>
+  <div id="homeBadges">Abhi koi badge nahi. Khelna shuru karo!</div>
+ </div>
+</section>
+
+<!-- GAME SCREEN -->
+<section id="game" class="hidden">
+ <div class="card">
+
+  <div class="topbar">
+   <button class="smallbtn" onclick="goHome()">← Home</button>
+   <span id="topicName"></span>
+   <span id="timer">⏱ 20s</span>
+  </div>
+
+  <div class="progress">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+="questionCount">Question 1/15</span>
+   <span id="levelText" class="level easy">EASY</span>
+  </div>
+
+  <div class="stats" style="margin-top:14px">
+   <div class="stat"><strong id="score">0</strong><small>POINTS</small></div>
+   <div class="stat"><strong id="correctCount">0</strong><small>CORRECT</small></div>
+   <div class="stat"><strong id="streak">0</strong><small>STREAK 🔥</small></div>
+  </div>
+
+  <div class="question" id="questionText"></div>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">NEXT ➜</button>
+
+ </div>
+</section>
+
+<!-- RESULT SCREEN -->
+<section id="result" class="hidden">
+ <div class="card center">
+  <div class="big" id="resultEmoji">🏆</div>
+  <h2 id="resultTitle">Challenge Complete!</h2>
+  <div class="result-score" id="finalScore">0</div>
+  <p>Total Points</p>
+
+  <div class="stats">
+   <div class="stat"><strong id="finalCorrect">0</strong><small>CORRECT</small></div>
+   <div class="stat"><strong id="finalWrong">0</strong><small>WRONG</small></div>
+   <div class="stat"><strong id="accuracy">0%</strong><small>ACCURACY</small></div>
+  </div>
+
+  <h3>🏅 Achievements Unlocked</h3>
+  <div id="newBadge"></div>
+
+  <button class="primary" onclick="playAgain()">🔁 PLAY AGAIN</button>
+  <button class="secondary" onclick="shareResult()">📤 SHARE RESULT</button>
+  <button class="secondary" onclick="goHome()">🏠 BACK TO HOME</button>
+ </div>
+</section>
+
+<footer>Made for curious minds ❤️ | DIMAG KA DAHI V3.1</footer>
+</div>
+
+<script>
+
+// QUESTION FORMAT:
+// [Question, [A,B,C,D], Correct Option Number, Explanation]
+
+const topics=[
+
+{
+name:"Logic & Riddles",emoji:"🧩",
+questions:[
+["2 cats 2 chuhe 2 minute mein pakadti hain. 4 cats 4 chuhe kitne minute mein pakadengi?",["1 minute","2 minute","4 minute","8 minute"],1,"Har cat ek chuha 2 minute mein pakadti hai."],
+["Series: 2, 4, 8, 16, ?",["18","24","32","30"],2,"Har number double ho raha hai."],
+["Ek aadmi ke 4 bete hain aur har bete ki ek behen hai. Total bachche?",["4","5","8","9"],1,"Sab beton ki ek hi behen hai."],
+["Kaunsi cheez jitni zyada sukhti hai utni geeli hoti hai?",["Kapda","Towel","Ret","Sabun"],1,"Towel khud geela hokar doosron ko sukhata hai."],
+["Race mein tumne second position wale ko overtake kiya. Ab tumhari position?",["First","Second","Third","Fourth"],1,"Second ko overtake kiya toh tum second ho."],
+["Series: 3, 6, 11, 18, 27, ?",["36","38","40","42"],1,"Difference 3,5,7,9, phir 11."],
+["Kal se ek din pehle Sunday tha. Aaj ke do din baad kaunsa din?",["Tuesday","Wednesday","Thursday","Friday"],1,"Aaj Monday hai, do din baad Wednesday."],
+["Clock 3 baar bajne mein 4 second leti hai. 6 baar bajne mein kitne second?",["8","10","12","14"],1,"3 strikes mein 2 intervals; 6 mein 5 intervals."],
+["A, B se lamba hai. C, A se lamba hai. Sabse chhota kaun?",["A","B","C","Pata nahi"],1,"C > A > B."],
+["Series: 1, 4, 9, 16, 25, ?",["30","36","49","35"],1,"Ye square numbers hain."],
+["Ek room mein 3 switches aur doosre mein 3 bulbs hain. Bulb room mein ek baar ja sakte ho. Switch kaise identify karoge?",["Sirf dekhkar","Heat aur light se","Guess se","Possible nahi"],1,"Ek bulb ko kuch der on karke off karo, doosra on rakho. Light aur heat se pehchano."],
+["Series: 2, 3, 5, 9, 17, ?",["25","31","33","35"],2,"Difference 1,2,4,8, phir 16."],
+["2 parents ki 3 daughters hain. Har daughter ka ek brother hai. Total family members?",["5","6","7","8"],1,"Ek common brother hai: total 6."],
+["5 machines 5 items 5 minutes mein banati hain. 100 machines 100 items kitne minute mein?",["5","20","100","500"],0,"Har machine 5 minute mein ek item banati hai."],
+["Ek number ko 2 se multiply karke 10 add kiya toh 30 aaya. Number?",["5","10","15","20"],1,"(30-10)÷2 = 10."]
+]
+},
+
+{
+name:"Maths Magic",emoji:"➗",
+questions:[
+["12 × 5 = ?",["50","55","60","65"],2,"12 × 5 = 60."],
+["100 ka 25% kitna hai?",["10","20","25","50"],2,"100 ka 25% = 25."],
+["144 ka square root?",["10","11","12","14"],2,"12 × 12 = 144."],
+["Ek dozen mein kitni cheezein?",["10","12","15","20"],1,"Ek dozen = 12."],
+["7² + 1 = ?",["48","49","50","51"],2,"49 + 1 = 50."],
+["200 ka 15%?",["20","25","30","35"],2,"200 × 15/100 = 30."],
+["x + 8 = 20, x kya hai?",["10","12","14","16"],1,"20 - 8 = 12."],
+["Triangle ke angles ka total?",["90°","180°","270°","360°"],1,"Triangle ke angles ka sum 180°."],
+["3/4 percentage mein?",["25%","50%","75%","80%"],2,"3 ÷ 4 × 100 = 75%."],
+["20 ka 20% + 50 ka 10%?",["7","9","10","15"],1,"4 + 5 = 9."],
+["2x + 5 = 17, x?",["5","6","7","8"],1,"2x = 12, x = 6."],
+["Circle ka radius 7 cm hai. Diameter?",["7 cm","14 cm","21 cm","28 cm"],1,"Diameter = 2 × radius."],
+["₹800 par 10% discount ke baad price?",["₹700","₹710","₹720","₹750"],2,"Discount ₹80, final ₹720."],
+["A:B = 2:3 aur total 25 hai. B kitna?",["10","12","15","18"],2,"5 parts = 25, B = 15."],
+["Train 60 km/h se 2.5 hours chale. Distance?",["120 km","130 km","150 km","180 km"],2,"Distance = speed × time."]
+]
+},
+
+{
+name:"Science Zone",emoji:"🔬",
+questions:[
+["Plants food kis process se banate hain?",["Respiration","Photosynthesis","Digestion","Evaporation"],1,"Plants photosynthesis karte hain."],
+["Human body ka largest organ?",["Heart","Liver","Skin","Brain"],2,"Skin sabse bada organ hai."],
+["Water ka chemical formula?",["CO2","H2O","O2","NaCl"],1,"Water mein 2 hydrogen aur 1 oxygen atom."],
+["Earth ko light aur heat kahan se milti hai?",["Moon","Mars","Sun","Stars"],2,"Sun main natural energy source hai."],
+["Normal pressure par water ka boiling point?",["50°C","80°C","100°C","120°C"],2,"Normal pressure par 100°C."],
+["Human heart mein kitne chambers?",["2","3","4","5"],2,"Heart mein 4 chambers hote hain."],
+["Sound kis medium mein travel nahi karti?",["Air","Water","Vacuum","Steel"],2,"Sound ko medium ki zaroorat hoti hai."],
+["Plants ka green pigment?",["Haemoglobin","Chlorophyll","Melanin","Keratin"],1,"Chlorophyll light absorb karta hai."],
+["Electric current ki SI unit?",["Volt","Watt","Ampere","Ohm"],2,"Current ki unit Ampere hai."],
+["Blood filter karne wale organs?",["Lungs","Kidneys","Stomach","Eyes"],1,"Kidneys blood filter karti hain."],
+["Light ki speed vacuum mein approximately?",["3×10⁶ m/s","3×10⁸ m/s","3×10⁵ m/s","3×10¹⁰ m/s"],1,"Light ki speed lagbhag 3 lakh km/s."],
+["DNA ka full form?",["Deoxyribonucleic Acid","Dynamic Nuclear Atom","Double Nitrogen Acid","None"],0,"DNA genetic information carry karta hai."],
+["Atomic number 1 kis element ka?",["Helium","Hydrogen","Oxygen","Carbon"],1,"Hydrogen ka atomic number 1."],
+["Force ki SI unit?",["Joule","Newton","Pascal","Watt"],1,"Force ki unit Newton hai."],
+["Photosynthesis mein plants kaunsi gas absorb karte hain?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants carbon dioxide absorb karte hain."]
+]
+},
+
+{
+name:"General Knowledge",emoji:"🌍",
+questions:[
+["India ki capital?",["Mumbai","New Delhi","Kolkata","Jaipur"],1,"India ki capital New Delhi hai."],
+["India ka national animal?",["Lion","Elephant","Tiger","Leopard"],2,"Tiger national animal hai."],
+["Taj Mahal kis city mein hai?",["Delhi","Agra","Jaipur","Lucknow"],1,"Taj Mahal Agra mein hai."],
+["Indian Constitution kab lagu hua?",["15 August 1947","26 January 1950","2 October 1950","26 November 1949"],1,"26 January 1950 ko lagu hua."],
+["Duniya ka sabse bada ocean?",["Atlantic","Indian","Arctic","Pacific"],3,"Pacific Ocean sabse bada hai."],
+["Japan ki currency?",["Dollar","Yen","Euro","Won"],1,"Japan ki currency Yen hai."],
+["India ka national flower?",["Rose","Lotus","Sunflower","Lily"],1,"Lotus national flower hai."],
+["ISRO headquarters kahan hai?",["Mumbai","Chennai","Bengaluru","Hyderabad"],2,"Bengaluru mein hai."],
+["United Nations ki sthapna kis year hui?",["1942","1945","1950","1960"],1,"UN ki sthapna 1945 mein hui."],
+["Duniya ka sabse bada continent?",["Africa","Europe","Asia","Australia"],2,"Asia sabse bada continent hai."],
+["India ka first satellite?",["Rohini","Aryabhata","INSAT-1A","Chandrayaan"],1,"Aryabhata first Indian satellite tha."],
+["Olympic symbol mein kitni rings?",["3","4","5","6"],2,"Olympic symbol mein 5 rings hain."],
+["Sardar Sarovar Dam kis river par?",["Ganga","Yamuna","Narmada","Godavari"],2,"Narmada river par."],
+["India ki first woman Prime Minister?",["Pratibha Patil","Indira Gandhi","Sarojini Naidu","Sushma Swaraj"],1,"Indira Gandhi first woman PM thi."],
+["World Environment Day?",["5 June","22 April","1 May","10 December"],0,"5 June ko hota hai."]
+]
+},
+
+{
+name:"Tech & Computer",emoji:"💻",
+questions:[
+["CPU ka full form?",["Central Processing Unit","Computer Personal Unit","Central Power Utility","Control Program Unit"],0,"CPU main processing unit hai."],
+["HTML ka use?",["Webpage structure","Photo editing","Gaming only","Antivirus"],0,"HTML webpage ka structure banata hai."],
+["Computer ka brain kise kehte hain?",["Mouse","Monitor","CPU","Keyboard"],2,"CPU instructions process karta hai."],
+["WWW ka full form?",["World Wide Web","Web World Window","Wide Web World","World Web Work"],0,"WWW = World Wide Web."],
+["Keyboard kis type ka device hai?",["Output","Input","Storage","Network"],1,"Keyboard input device hai."],
+["HTML mein sabse badi heading tag?",["h6","head","h1","title"],2,"h1 highest-level heading hai."],
+["CSS ka main purpose?",["Styling","Calculations","Data storage","Searching"],0,"CSS webpage ko style karta hai."],
+["JavaScript ka use?",["Interactivity","Only images","Only printing","Only typing"],0,"JavaScript webpage interactive banata hai."],
+["Binary system mein kaunse digits?",["0 and 1","1 and 2","0 to 9","A and B"],0,"Binary base 2 hota hai."],
+["URL ka full form?",["Uniform Resource Locator","Universal Record Link","United Resource Line","Uniform Read Location"],0,"URL web address hota hai."],
+["RAM kis type ki memory?",["Permanent","Volatile","Optical","External only"],1,"RAM ka data power off par erase ho jata hai."],
+["HTML file ka extension?",[".jpg",".mp3",".html",".exe"],2,"HTML file .html hoti hai."],
+["Phishing ka purpose?",["Computer fast karna","Sensitive information churaana","Screen clean karna","Internet speed badhana"],1,"Phishing online scam hai."],
+["Database ka use?",["Data organize karna","Monitor chalana","Sound banana","Battery charge karna"],0,"Database data store aur organize karta hai."],
+["HTTP ka secure version?",["FTP","HTTPS","HTML","SMTP"],1,"HTTPS encrypted connection deta hai."]
+]
+}
+
+];
+
+// GAME VARIABLES
+
+let topicIndex=0;
+let questionIndex=0;
+let score=0;
+let right=0;
+let wrong=0;
+let streak=0;
+let seconds=20;
+let timer=null;
+let questions=[];
+let answered=false;
+let soundOn=true;
+let newBadges=[];
+
+let bestScore=Number(localStorage.getItem("dadiBest")||0);
+let played=Number(localStorage.getItem("dadiPlayed")||0);
+let cleared=JSON.parse(localStorage.getItem("dadiCleared")||"[]");
+let badges=JSON.parse(localStorage.getItem("dadiBadges")||"[]");
+
+function $(id){
+ return document.getElementById(id);
+}
+
+// UPDATE HOME
+
+function updateHome(){
+ $("bestScore").textContent=bestScore;
+ $("played").textContent=played;
+ $("cleared").textContent=cleared.length;
+
+ $("homeBadges").innerHTML=badges.length
+ ?badges.map(b=>'<span class="badge">🏅 '+b+'</span>').join("")
+ :"Abhi koi badge nahi. Khelna shuru karo!";
+}
+
+// SOUND
+
+function playSound(type){
+ if(!soundOn)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ctx=new AC();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type="sine";
+  osc.frequency.value=type==="correct"?650:220;
+  gain.gain.setValueAtTime(.12,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25);
+  osc.start();
+  osc.stop(ctx.currentTime+.25);
+  osc.onended=()=>ctx.close();
+ }catch(e){}
+}
+
+function toggleSound(){
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+}
+
+// START TOPIC
+
+function startTopic(index){
+ topicIndex=index;
+ questionIndex=0;
+ score=0;
+ right=0;
+ wrong=0;
+ streak=0;
+
+ questions=topics[index].questions.map(q=>({data:q}));
+
+ // Shuffle questions within each level
+ for(let group=0;group<3;group++){
+  let start=group*5;
+  let part=questions.slice(start,start+5);
+  for(let i=part.length-1;i>0;i--){
+   let j=Math.floor(Math.random()*(i+1));
+   [part[i],part[j]]=[part[j],part[i]];
+  }
+  questions.splice(start,5,...part);
+ }
+
+ $("home").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("game").classList.remove("hidden");
+ $("topicName").textContent=topics[index].emoji+" "+topics[index].name;
+
+ showQuestion();
+}
+
+// SHOW QUESTION
+
+function showQuestion(){
+ clearInterval(timer);
+ answered=false;
+ seconds=20;
+
+ let q=questions[questionIndex].data;
+
+ $("questionCount").textContent="Question "+(questionIndex+1)+"/15";
+ $("progressFill").style.width=((questionIndex+1)/15*100)+"%";
+
+ let level="EASY";
+ let levelClass="easy";
+
+ if(questionIndex>=10){
+  level="HARD";
+  levelClass="hard";
+ }else if(questionIndex>=5){
+  level="MODERATE";
+  levelClass="medium";
+ }
+
+ $("levelText").textContent=level;
+ $("levelText").className="level "+levelClass;
+ $("questionText").textContent=q[0];
+
+ $("options").innerHTML=q[1].map((option,i)=>
+  '<button class="option" onclick="checkAnswer('+i+')">'+
+  ["A","B","C","D"][i]+". "+option+
+  '</button>'
+ ).join("");
+
+ $("feedback").classList.add("hidden");
+ $("nextBtn").classList.add("hidden");
+
+ updateStats();
+ updateTimer();
+
+ timer=setInterval(()=>{
+  seconds--;
+  updateTimer();
+  if(seconds<=0){
+   clearInterval(timer);
+   if(!answered)timeUp();
+  }
+ },1000);
+}
+
+function updateTimer(){
+ $("timer").textContent="⏱ "+seconds+"s";
+}
+
+function updateStats(){
+ $("score").textContent=score;
+ $("correctCount").textContent=right;
+ $("streak").textContent=streak;
+}
+
+// CHECK ANSWER
+
+function checkAnswer(selected){
+ if(answered)return;
+ answered=true;
+ clearInterval(timer);
+
+ let q=questions[questionIndex].data;
+ let correctAnswer=q[2];
+ let buttons=$("options").querySelectorAll("button");
+
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correctAnswer)btn.classList.add("correct");
+  if(i===selected && i!==correctAnswer)btn.classList.add("wrong");
+ });
+
+ if(selected===correctAnswer){
+  right++;
+  streak++;
+  let base=questionIndex<5?10:questionIndex<10?20:30;
+  let bonus=seconds*2;
+  let earned=base+bonus;
+  score+=earned;
+  playSound("correct");
+
+  $("feedback").innerHTML=
+   "🎉 Bilkul Sahi!<br>You earned <b>"+earned+" points</b>!<br>⏱ Time bonus: +"+bonus;
+ }else{
+  wrong++;
+  streak=0;
+  playSound("wrong");
+  
+  $("feedback").innerHTML=
+   "😅 Oops! Sahi jawab: <b>"+q[1][correctAnswer]+"</b><br>"+q[3];
+ }
+
+ $("feedback").classList.remove("hidden");
+ $("nextBtn").classList.remove("hidden");
+ $("nextBtn").textContent=questionIndex===14?"SEE RESULT 🏆":"NEXT QUESTION ➜";
+ updateStats();
+}
+
+// TIME UP
+
+function timeUp(){
+ if(answered)return;
+ answered=true;
+ wrong++;
+ streak=0;
+
+ let q=questions[questionIndex].data;
+ let buttons=$("options").querySelectorAll("button");
+
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q[2])btn.classList.add("correct");
+ });
+
+ $("feedback").innerHTML=
+  "⏰ Time Up!<br>Correct Answer: <b>"+q[1][q[2]]+"</b><br>"+q[3];
+
+ $("feedback").classList.remove("hidden");
+ $("nextBtn").classList.remove("hidden");
+ $("nextBtn").textContent=questionIndex===14?"SEE RESULT 🏆":"NEXT QUESTION ➜";
+ updateStats();
+}
+
+// NEXT QUESTION
+
+function nextQuestion(){
+ if(!answered)return;
+ if(questionIndex<14){
+  questionIndex++;
+  showQuestion();
+ }else{
+  finishGame();
+ }
+}
+
+// FINISH GAME
+
+function finishGame(){
+ clearInterval(timer);
+
+ $("game").classList.add("hidden");
+ $("result").classList.remove("hidden");
+
+ let accuracy=Math.round(right/15*100);
+
+ $("finalScore").textContent=score;
+ $("finalCorrect").textContent=right;
+ $("finalWrong").textContent=wrong;
+ $("accuracy").textContent=accuracy+"%";
+
+ $("resultEmoji").textContent=accuracy>=80?"🏆":accuracy>=50?"🥳":"🧠";
+ $("resultTitle").textContent=
+  accuracy>=80?"Dimaag Ka Champion!":
+  accuracy>=50?"Good Going!":"Practice Makes Perfect!";
+
+ played++;
+ localStorage.setItem("dadiPlayed",played);
+
+ if(score>bestScore){
+  bestScore=score;
+  localStorage.setItem("dadiBest",bestScore);
+ }
+
+ if(accuracy>=60 && !cleared.includes(topicIndex)){
+  cleared.push(topicIndex);
+  localStorage.setItem("dadiCleared",JSON.stringify(cleared));
+ }
+
+ newBadges=[];
+
+ function unlock(condition,name){
+  if(condition && !badges.includes(name)){
+   badges.push(name);
+   newBadges.push(name);
+  }
+ }
+
+ unlock(right===15,"Perfect Brain 🧠");
+ unlock(accuracy>=80,"Genius Mind 🌟");
+ unlock(score>=300,"Point Master 💎");
+ unlock(streak>=5,"Streak Master 🔥");
+ unlock(played>=5,"Regular Player 🎮");
+
+ localStorage.setItem("dadiBadges",JSON.stringify(badges));
+
+ $("newBadge").innerHTML=newBadges.length
+ ?newBadges.map(b=>'<span class="badge">🏅 '+b+'</span>').join("")
+ :"<span class='badge'>Keep Playing! 🎮</span>";
+
+ updateHome();
+}
+
+function playAgain(){
+ startTopic(topicIndex);
+}
+
+function shareResult(){
+ let accuracy=Math.round(right/15*100);
+ let message=
+ "🤯 DIMAG KA DAHI RESULT 🤯\n\n"+
+ "Topic: "+topics[topicIndex].name+"\n"+
+ "Score: "+score+" points\n"+
+ "Correct: "+right+"/15\n"+
+ "Accuracy: "+accuracy+"%\n\n"+
+ "Ab tum bhi apna dimaag test karo! 😂";
+
+ if(navigator.share){
+  navigator.share({title:"Dimag Ka Dahi",text:message}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(message)
+  .then(()=>alert("Result copy ho gaya!"))
+  .catch(()=>alert(message));
+ }else{
+  alert(message);
+ }
+}
+
+function goHome(){
+ clearInterval(timer);
+ $("game").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("home").classList.remove("hidden");
+ updateHome();
+}
+
+updateHome();
+
+</script>
+</body>
+</html>
