@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -64,7 +64,7 @@ footer{text-align:center;color:#888;padding:25px;font-size:12px}
 label{font-size:12px;color:#e4d9f5}
 .close{float:right;background:#393052;color:white;border:0;padding:7px 11px;border-radius:8px}
 .preview{margin:12px 0;border-radius:12px;overflow:hidden}
-.avatar-preview{width:75px;height:75px;object-fit:cover;border-radius:50%;display:block;margin:12px auto;background:#45345c}
+.avatar-preview{width:75px;height:75px;border-radius:50%;display:grid;place-items:center;margin:12px auto;background:#45345c;font-size:42px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){header{padding:10px}.logo{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 9px 30px}.art{min-height:155px;padding:12px 8px}.art-text{font-size:13px}.bottom{padding:8px}.actions{gap:3px}.react,.action{padding:5px;font-size:10px}.hero{padding:25px 10px}.toolbar{padding:10px}}
 </style>
@@ -97,7 +97,7 @@ label{font-size:12px;color:#e4d9f5}
 <footer>Made with 😂 and thoda sa dimaag ka dahi.</footer>
 <div id="modalRoot"></div>
 
-<script>
+script>
 const categories=["All","Student Life","Indian Parents","Friends","Overthinking","Daily Life","Relationship & Crush","Single Life","Desi & Haryanvi","Office & Work","Random Pagalpanti"];
 
 const raw=[
@@ -242,32 +242,29 @@ function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("Storage full!");return false}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-let user=get("mka_user",null);
+let user=null;
 let favs=get("mka_favs",[]);
 let comments=get("mka_comments",{});
 let custom=get("mka_custom",[]);
 let selected="All";
-let uploadedAvatar="";
-let uploadedBg="";
+
 
 function allMemes(){return [...custom,...memes]}
 function avatarHTML(u){
- return u?.photo?`<img class="comment-avatar" src="${u.photo}">`:`<span class="comment-avatar" style="display:grid;place-items:center">${esc(u?.emoji||"😎")}</span>`;
+ return `<span class="comment-avatar" style="display:grid;place-items:center">${esc(u?.emoji||"😎")}</span>`;
 }
 function updateHeader(){
  document.getElementById("headerName").textContent=user?.name||"Profile";
 }
-function askName(){
- let n=prompt("Welcome to Meme Ka Adda 😂 Apna naam batao:");
- if(n&&n.trim()){user={name:n.trim(),emoji:"😎",photo:""};save("mka_user",user)}
+function updateHeader(){
+ document.getElementById("headerName").textContent=user?.name||"Login";
 }
-if(!user)askName();
-updateHeader();
 
 function renderCategories(){
  document.getElementById("categories").innerHTML=categories.map(c=>`<button class="chip ${c===selected?"active":""}" onclick="choose('${c}')">${c}</button>`).join("");
 }
 function choose(c){selected=c;renderCategories();render()}
+window.render=render;
 function render(){
  const q=document.getElementById("search").value.toLowerCase();
  let list=allMemes().filter(m=>(selected==="All"||m.cat===selected)&&(`${m.text} ${m.cat}`).toLowerCase().includes(q));
@@ -277,7 +274,7 @@ function render(){
 }
 function card(m,i){
  const id=esc(m.id);
- const cm=comments[m.id]||[];
+ const cm=(window.mkaLiveComments||{})[m.id]||[];
  const bg=m.image?`background-image:url('${m.image}')`:`background:${gradients[i%10]}`;
  return `<article class="card" id="card-${id}">
  <div class="art" data-bg="${esc(m.bg||"😂")}" style="${bg}">
@@ -286,13 +283,13 @@ function card(m,i){
  </div>
  <div class="bottom">
  <div class="meta"><span class="category">${esc(m.cat)}</span><small style="color:#aaa">#${i+1}</small></div>
-  <div class="actions">
+ <div class="actions">
  ${[["😂","laugh"],["😭","cry"],["💀","dead"],["🤡","clown"],["❤️","heart"]].map(([e,t])=>`<button class="react" onclick="react(this)"><span>${e}</span></button>`).join("")}
  <button class="action ${favs.includes(m.id)?"saved":""}" onclick="favorite('${id}')">♥ Save</button>
  </div>
  <button class="comment-toggle" onclick="toggleComments('${id}')">💬 Comments (${cm.length})</button>
  <div class="comments" id="comments-${id}">
- <div>${cm.map((c,j)=>`<div class="comment-item">${avatarHTML(c.user)}<div class="comment-content"><strong>${esc(c.user?.name||"User")}</strong><p>${esc(c.text)}</p></div>${c.user?.name===user?.name?`<button class="comment-delete" onclick="delComment('${id}',${j})">×</button>`:""}</div>`).join("")}</div>
+ <div>${cm.map(c=>`<div class="comment-item">${avatarHTML(c.user)}<div class="comment-content"><strong>${esc(c.user?.name||"User")}</strong><p>${esc(c.text)}</p></div>${c.user?.uid===window.firebaseUserUid?`<button class="comment-delete" onclick="mkaDeleteComment('${c.id}')">×</button>`:""}</div>`).join("")}</div>
  <form class="comment-form" onsubmit="sendComment(event,'${id}')">
  <input placeholder="Kuch funny bolo 😂" required maxlength="250">
  <button>Send</button>
@@ -310,17 +307,10 @@ function favorite(id){
 function toggleComments(id){document.getElementById("comments-"+id).classList.toggle("open")}
 function sendComment(e,id){
  e.preventDefault();
- if(!user){askName();if(!user)return}
  const text=e.target.querySelector("input").value.trim();
  if(!text)return;
- comments[id]=comments[id]||[];
- comments[id].push({text,user:{name:user.name,emoji:user.emoji,photo:user.photo}});
- save("mka_comments",comments);
- render();
- document.getElementById("comments-"+id)?.classList.add("open");
-}
-function delComment(id,j){
- comments[id].splice(j,1);save("mka_comments",comments);render();
+ if(!window.mkaPostComment){authUI();return}
+ window.mkaPostComment(id,text).then(()=>{e.target.querySelector("input").value=""});
 }
 function surprise(){
  const list=allMemes();
@@ -331,30 +321,31 @@ function surprise(){
 }
 document.getElementById("search").addEventListener("input",render);
 
+window.showModal=showModal;
 function showModal(html){document.getElementById("modalRoot").innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`}
+window.closeModal=closeModal;
 function closeModal(){document.getElementById("modalRoot").innerHTML=""}
 
 function profile(){
+ if(!user){authUI();return}
  showModal(`<button class="close" onclick="closeModal()">✕</button>
  <h2>👤 My Profile</h2>
- <img class="avatar-preview" id="avatarPreview" src="${user?.photo||""}" style="${user?.photo?"":"display:none"}">
- <div id="avatarEmoji" style="font-size:45px;text-align:center">${user?.photo?"":user?.emoji||"😎"}</div>
- <label>Your name</label><input class="field" id="pname" value="${esc(user?.name||"")}">
- <label>Choose avatar from gallery</label><input class="field" type="file" accept="image/*" onchange="readAvatar(event)">
+ <div class="avatar-preview">${esc(user.emoji||"😎")}</div>
+ <p style="text-align:center">${esc(user.email||"")}</p>
+ <label>Your display name</label><input class="field" id="pname" maxlength="30" value="${esc(user.name||"")}">
  <div style="display:flex;gap:8px;justify-content:center;font-size:25px;margin:12px">${["😎","😂","🤡","🐱","🥹","👑","💗","🦋"].map(e=>`<button class="action" onclick="chooseAvatar('${e}')">${e}</button>`).join("")}</div>
- <button class="btn" style="width:100%" onclick="saveProfile()">Save Profile</button>`);
+ <button class="btn" style="width:100%" onclick="saveProfile()">Save Profile</button>
+ <button class="btn secondary" style="width:100%;margin-top:8px" onclick="logoutUser()">Logout</button>`);
 }
-function chooseAvatar(e){user=user||{};user.emoji=e;user.photo="";document.getElementById("avatarPreview").style.display="none";document.getElementById("avatarEmoji").textContent=e}
-function readAvatar(e){
- const f=e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{uploadedAvatar=r.result;document.getElementById("avatarPreview").src=r.result;document.getElementById("avatarPreview").style.display="block";document.getElementById("avatarEmoji").textContent=""};r.readAsDataURL(f);
-}
+function chooseAvatar(e){user=user||{};user.emoji=e;document.querySelector(".avatar-preview").textContent=e}
 function saveProfile(){
- user={name:document.getElementById("pname").value.trim()||"Meme Lover",emoji:user?.emoji||"😎",photo:uploadedAvatar||user?.photo||""};
- save("mka_user",user);uploadedAvatar="";updateHeader();closeModal();
+ const name=document.getElementById("pname").value.trim();
+ if(!name)return alert("Naam likho!");
+ if(!window.mkaUpdateProfile)return;
+ window.mkaUpdateProfile(name,user.emoji||"😎");
 }
-
 function creator(){
+ if(!user){authUI();return}
  showModal(`<button class="close" onclick="closeModal()">✕</button>
  <h2>✨ Create Your Meme</h2>
  <label>Meme text</label><textarea id="newText" class="field" rows="3" placeholder="Apna funny meme likho 😂"></textarea>
@@ -369,8 +360,6 @@ ${categories.slice(1).map(c=>`<option>${c}</option>`).join("")}
 <label>Background colour</label>
 <input type="color" id="newColor" value="#7141a0" style="height:42px">
 
-<label>Or upload background from gallery</label>
-<input type="file" class="field" accept="image/*" onchange="readBg(event)">
 
 <div class="preview">
   <div class="art" id="creatorPreview" style="background:#7141a0">
@@ -392,27 +381,10 @@ document.getElementById("previewText").textContent=document.getElementById("newT
 
 document.getElementById("previewEmoji").textContent=document.getElementById("newEmoji").value||"😂";
 
-if(!uploadedBg)
 document.getElementById("creatorPreview").style.background=document.getElementById("newColor").value;
 
 }
 
-function readBg(e){
-
-const f=e.target.files[0];
-if(!f)return;
-
-const r=new FileReader();
-
-r.onload=()=>{
-uploadedBg=r.result;
-document.getElementById("creatorPreview").style.backgroundImage=`url('${uploadedBg}')`;
-document.getElementById("creatorPreview").style.backgroundSize="cover";
-};
-
-r.readAsDataURL(f);
-
-}
 function createMeme(){
 
 const text=document.getElementById("newText").value.trim();
@@ -425,13 +397,12 @@ cat:document.getElementById("newCat").value,
 text,
 emoji:document.getElementById("newEmoji").value||"😂",
 bg:"🤣",
-image:uploadedBg
+image:""
 };
 
 custom.unshift(m);
 
 if(save("mka_custom",custom)){
-uploadedBg="";
 selected="All";
 renderCategories();
 render();
@@ -443,30 +414,118 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 renderCategories();
 render();
+setTimeout(()=>{if(!window.firebaseUserUid)window.authUI()},500);
 </script>
 <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyADdHk4FVgUWnx5GUCpIIInJEoYzJcvACI",
-    authDomain: "meme-ka-adda.firebaseapp.com",
-    projectId: "meme-ka-adda",
-    storageBucket: "meme-ka-adda.firebasestorage.app",
-    messagingSenderId: "1053717180836",
-    appId: "1:1053717180836:web:9b65d5af821999a9ca9131",
-    measurementId: "G-ESKLL4DKPZ"
-  };
+const firebaseConfig = {
+ apiKey: "AIzaSyADdH4FVgUWnx5GUCpIIInJEoYzJcvACI",
+ authDomain: "meme-ka-adda.firebaseapp.com",
+ projectId: "meme-ka-adda",
+ storageBucket: "meme-ka-adda.firebasestorage.app",
+ messagingSenderId: "1053717180836",
+ appId: "1:1053717180836:web:9b65d5af821999a9ca9131",
+ measurementId: "G-ESKLL4DKPZ"
+};
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let currentUser=null;
+let liveComments={};
+
+window.authUI=function(){
+ const html=`<button class="close" onclick="closeModal()">✕</button>
+ <h2>😂 Meme Ka Adda</h2><p id="authMessage">Login karo ya naya account banao.</p>
+ <label class="field">Your name (signup only)</label><input id="authName" maxlength="30" placeholder="Apna naam">
+ <label class="field">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+ <label class="field">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Minimum 6 characters">
+ <div style="display:flex;gap:8px;margin-top:14px">
+ <button class="btn" style="flex:1" onclick="signupUser()">Sign Up</button>
+ <button class="btn secondary" style="flex:1" onclick="loginUser()">Login</button></div>`;
+ window.showModal(html);
+};
+function authValues(){
+ return {
+  name:document.getElementById("authName").value.trim(),
+  email:document.getElementById("authEmail").value.trim(),
+  password:document.getElementById("authPassword").value
+ };
+}
+function authError(e){
+ const m=document.getElementById("authMessage");
+ if(m)m.textContent=e.code==="auth/email-already-in-use"?"Ye email pehle se registered hai. Login karo.":e.code==="auth/invalid-credential"?"Email ya password galat hai.":e.code==="auth/weak-password"?"Password kam se kam 6 characters ka rakho.":e.message;
+}
+window.signupUser=async function(){
+ const v=authValues();
+ if(!v.name||!v.email||v.password.length<6){document.getElementById("authMessage").textContent="Naam, valid email aur minimum 6-character password bharo.";return}
+ try{
+  const cred=await createUserWithEmailAndPassword(auth,v.email,v.password);
+  await updateProfile(cred.user,{displayName:v.name});
+  localStorage.setItem("mka_emoji","😎");
+  closeModal();
+ }catch(e){authError(e)}
+};
+window.loginUser=async function(){
+ const v=authValues();
+ if(!v.email||!v.password){document.getElementById("authMessage").textContent="Email aur password bharo.";return}
+ try{await signInWithEmailAndPassword(auth,v.email,v.password);closeModal()}
+ catch(e){authError(e)}
+};
+window.logoutUser=async function(){await signOut(auth);closeModal()};
+window.mkaUpdateProfile=async function(name,emoji){
+ try{
+  await updateProfile(auth.currentUser,{displayName:name});
+  localStorage.setItem("mka_emoji",emoji);
+  window.mkaSetUser({name,email:auth.currentUser.email,emoji});
+  closeModal();
+ }catch(e){alert(e.message)}
+};
+window.mkaPostComment=async function(memeId,text){
+ if(!auth.currentUser){window.authUI();return}
+ try{
+  await addDoc(collection(db,"comments"),{
+   uid:auth.currentUser.uid,
+   username:auth.currentUser.displayName||"Meme Lover",
+   emoji:localStorage.getItem("mka_emoji")||"😎",
+   memeId:String(memeId),
+   text:text,
+   createdAt:serverTimestamp()
+  });
+ }catch(e){alert("Comment send nahi hua: "+e.message)}
+};
+window.mkaDeleteComment=async function(commentId){
+ if(!auth.currentUser)return;
+ try{await deleteDoc(doc(db,"comments",commentId))}
+ catch(e){alert("Comment delete nahi hua: "+e.message)}
+};
+
+onAuthStateChanged(auth,(u)=>{
+ currentUser=u;
+ window.firebaseUserUid=u?.uid||null;
+ if(u){
+  window.user={name:u.displayName||"Meme Lover",email:u.email,emoji:localStorage.getItem("mka_emoji")||"😎"};
+  window.mkaSetUser(window.user);
+ }else{
+  window.user=null;
+  window.mkaSetUser(null);
+ }
+ if(window.render)window.render();
+});
+const commentsQuery=query(collection(db,"comments"),orderBy("createdAt","asc"));
+onSnapshot(commentsQuery,(snap)=>{
+ liveComments={};
+ snap.forEach(d=>{
+  const c=d.data();
+  (liveComments[c.memeId]??=[]).push({id:d.id,text:c.text,user:{name:c.username,emoji:c.emoji||"😎",uid:c.uid}});
+ });
+ window.mkaLiveComments=liveComments;
+ if(window.render)window.render();
+},(e)=>console.error("Comments listener:",e));
 </script>
+};
 </body>
 </html>
-
